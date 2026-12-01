@@ -1,4 +1,5 @@
-/// A general statement about `depends_on`, kept to what the Docker docs and Docker Compose 2.32.4 agree on.
+/// A general statement about `depends_on`, never one where the Docker docs and Docker Compose 2.32.4 disagree. One
+/// rule, the one-shot rerun, rests on Compose 2.32.4 alone: the docs say nothing about it.
 /// Where they differ (whether recreating a dependency restarts dependents without `restart: true`, whether
 /// `docker compose stop db` stops what depends on it) the kit reads nothing.
 public enum DependsOnRule: String, Sendable, Hashable, CaseIterable {

@@ -19,7 +19,8 @@ this kit says which parts of it are wrong and what is true instead.
 
 ## What it checks
 
-**Statements** (10 pairs; only where the Docker docs and Compose 2.32.4 agree):
+**Statements** (10 pairs; never where the Docker docs and Compose 2.32.4 disagree; one, the one-shot rerun, rests on
+the oracle alone because the docs say nothing about it):
 
 | Wrong as stated | What compose does |
 |---|---|

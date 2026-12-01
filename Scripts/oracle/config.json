@@ -1,0 +1,155 @@
+{
+ "invalid_condition_ready": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition services.web.depends_on.db.condition must be one of the following: \"service_started\", \"service_healthy\", \"service_completed_successfully\""
+ },
+ "invalid_condition_healthy": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition services.web.depends_on.db.condition must be one of the following: \"service_started\", \"service_healthy\", \"service_completed_successfully\""
+ },
+ "invalid_condition_completed": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition services.web.depends_on.db.condition must be one of the following: \"service_started\", \"service_healthy\", \"service_completed_successfully\""
+ },
+ "list_item_map": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.0 must be a string"
+ },
+ "list_item_map_inline": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.0 must be a string"
+ },
+ "long_no_condition_empty": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db condition is required"
+ },
+ "long_restart_only": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db condition is required"
+ },
+ "long_required_only": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db condition is required"
+ },
+ "long_null_value": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db must be a mapping"
+ },
+ "cycle_two": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: db -> web -> db"
+ },
+ "cycle_three": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: a -> b -> c -> a"
+ },
+ "cycle_self": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: web -> web"
+ },
+ "cycle_optional": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: db -> web -> db"
+ },
+ "optional_undefined": {
+  "exit": 15,
+  "stderr": "service \"web\" depends on undefined service \"db\": invalid compose project"
+ },
+ "required_undefined": {
+  "exit": 15,
+  "stderr": "service \"web\" depends on undefined service \"db\": invalid compose project"
+ },
+ "short_undefined": {
+  "exit": 15,
+  "stderr": "service \"web\" depends on undefined service \"db\": invalid compose project"
+ },
+ "version_38_condition": {
+  "exit": 0,
+  "stderr": "time=\"2026-12-01T15:00:53+05:30\" level=warning msg=\"<tmp>/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion\"",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_healthy",
+     "required": true
+    }
+   }
+  }
+ },
+ "version_24_condition": {
+  "exit": 0,
+  "stderr": "time=\"2026-12-01T15:00:53+05:30\" level=warning msg=\"<tmp>/compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion\"",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_healthy",
+     "required": true
+    }
+   }
+  }
+ },
+ "string_depends_on": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on must be a list"
+ },
+ "restart_string": {
+  "exit": 0,
+  "stderr": "time=\"2026-12-01T15:00:53+05:30\" level=warning msg=\"\\\"yes\\\" for boolean is not supported by YAML 1.2, please use `true`\"",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_started",
+     "restart": true,
+     "required": true
+    }
+   }
+  }
+ },
+ "required_string": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.required must be a boolean"
+ },
+ "unknown_key": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db Additional property timeout is not allowed"
+ },
+ "condition_uppercase": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition services.web.depends_on.db.condition must be one of the following: \"service_started\", \"service_healthy\", \"service_completed_successfully\""
+ },
+ "duplicate_list": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on array items[0,1] must be unique"
+ },
+ "healthy_no_healthcheck": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_healthy",
+     "required": true
+    }
+   }
+  }
+ },
+ "completed_ok": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "migrate": {
+     "condition": "service_completed_successfully",
+     "required": true
+    }
+   }
+  }
+ },
+ "links_cycle": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: db -> web -> db"
+ },
+ "condition_null": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition must be a string"
+ }
+}

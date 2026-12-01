@@ -1,0 +1,220 @@
+{
+ "accepted_long_full": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_healthy",
+     "restart": true,
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_short_list": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "cache": {
+     "condition": "service_started",
+     "required": true
+    },
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_flow_list": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "cache": {
+     "condition": "service_started",
+     "required": true
+    },
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_x_key": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_restart_false": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_empty_list": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {}
+ },
+ "accepted_empty_map": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {}
+ },
+ "accepted_completed_chain": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "migrate": {
+    "db": {
+     "condition": "service_healthy",
+     "required": true
+    }
+   },
+   "web": {
+    "migrate": {
+     "condition": "service_completed_successfully",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_quoted_condition": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_diamond": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "api": {
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   },
+   "web": {
+    "api": {
+     "condition": "service_started",
+     "required": true
+    },
+    "worker": {
+     "condition": "service_started",
+     "required": true
+    }
+   },
+   "worker": {
+    "db": {
+     "condition": "service_started",
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_links": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_started",
+     "restart": true,
+     "required": true
+    }
+   }
+  }
+ },
+ "accepted_required_false_defined": {
+  "exit": 0,
+  "stderr": "",
+  "depends_on": {
+   "web": {
+    "db": {
+     "condition": "service_healthy",
+     "required": false
+    }
+   }
+  }
+ },
+ "refused_condition_list": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition must be a string"
+ },
+ "refused_condition_typo_started": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition services.web.depends_on.db.condition must be one of the following: \"service_started\", \"service_healthy\", \"service_completed_successfully\""
+ },
+ "refused_condition_running": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.condition services.web.depends_on.db.condition must be one of the following: \"service_started\", \"service_healthy\", \"service_completed_successfully\""
+ },
+ "refused_value_true": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db must be a mapping"
+ },
+ "refused_value_string": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db must be a mapping"
+ },
+ "refused_list_number": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.0 must be a string"
+ },
+ "refused_restart_number": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.restart must be a boolean or string"
+ },
+ "refused_required_yes": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db.required must be a boolean"
+ },
+ "refused_key_interval": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db Additional property interval is not allowed"
+ },
+ "refused_key_wait": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.db Additional property wait is not allowed"
+ },
+ "refused_cycle_long": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: db -> web -> db"
+ },
+ "refused_list_map_mixed": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on.1 must be a string"
+ },
+ "refused_duplicate_block": {
+  "exit": 15,
+  "stderr": "validating <tmp>/compose.yaml: services.web.depends_on array items[0,1] must be unique"
+ },
+ "refused_cycle_four": {
+  "exit": 15,
+  "stderr": "dependency cycle detected: b -> c -> d -> b"
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "completed_zero": {
+  "up_exit": 0,
+  "up_out": "edzero_default  Created\n Container deprtcompletedzero-migrate-1  Creating\n Container deprtcompletedzero-migrate-1  Created\n Container deprtcompletedzero-web-1  Creating\n Container deprtcompletedzero-web-1  Created\n Container deprtcompletedzero-migrate-1  Starting\n Container deprtcompletedzero-migrate-1  Started\n Container deprtcompletedzero-migrate-1  Waiting\n Container deprtcompletedzero-migrate-1  Exited\n Container deprtcompletedzero-web-1  Starting\n Container deprtcompletedzero-web-1  Started",
+  "web": "running exit=0 started=2026-12-01T09:31:52.316529921Z restarts=0",
+  "migrate": "exited exit=0 started=2026-12-01T09:31:51.489710458Z restarts=0"
+ },
+ "completed_nonzero": {
+  "up_exit": 1,
+  "up_out": "eprtcompletednonzero-migrate-1  Creating\n Container deprtcompletednonzero-migrate-1  Created\n Container deprtcompletednonzero-web-1  Creating\n Container deprtcompletednonzero-web-1  Created\n Container deprtcompletednonzero-migrate-1  Starting\n Container deprtcompletednonzero-migrate-1  Started\n Container deprtcompletednonzero-migrate-1  Waiting\n Container deprtcompletednonzero-migrate-1  service \"migrate\" didn't complete successfully: exit 3\nservice \"migrate\" didn't complete successfully: exit 3",
+  "web": "created exit=0 started=0001-01-01T00:00:00Z restarts=0",
+  "migrate": "exited exit=3 started=2026-12-01T09:31:53.897359596Z restarts=0"
+ },
+ "healthy_never": {
+  "up_exit": 1,
+  "up_out": "deprthealthynever_default  Creating\n Network deprthealthynever_default  Created\n Container deprthealthynever-db-1  Creating\n Container deprthealthynever-db-1  Created\n Container deprthealthynever-web-1  Creating\n Container deprthealthynever-web-1  Created\n Container deprthealthynever-db-1  Starting\n Container deprthealthynever-db-1  Started\n Container deprthealthynever-db-1  Waiting\n Container deprthealthynever-db-1  Error\ndependency failed to start: container deprthealthynever-db-1 is unhealthy",
+  "web": "created exit=0 started=0001-01-01T00:00:00Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:31:55.16523316Z restarts=0"
+ },
+ "healthy_ok": {
+  "up_exit": 0,
+  "up_out": "Network deprthealthyok_default  Creating\n Network deprthealthyok_default  Created\n Container deprthealthyok-db-1  Creating\n Container deprthealthyok-db-1  Created\n Container deprthealthyok-web-1  Creating\n Container deprthealthyok-web-1  Created\n Container deprthealthyok-db-1  Starting\n Container deprthealthyok-db-1  Started\n Container deprthealthyok-db-1  Waiting\n Container deprthealthyok-db-1  Healthy\n Container deprthealthyok-web-1  Starting\n Container deprthealthyok-web-1  Started",
+  "web": "running exit=0 started=2026-12-01T09:32:00.200307428Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:31:58.587879596Z restarts=0"
+ },
+ "short_dep_unhealthy": {
+  "up_exit": 0,
+  "up_out": "Network deprtshortdepunhealthy_default  Creating\n Network deprtshortdepunhealthy_default  Created\n Container deprtshortdepunhealthy-db-1  Creating\n Container deprtshortdepunhealthy-db-1  Created\n Container deprtshortdepunhealthy-web-1  Creating\n Container deprtshortdepunhealthy-web-1  Created\n Container deprtshortdepunhealthy-db-1  Starting\n Container deprtshortdepunhealthy-db-1  Started\n Container deprtshortdepunhealthy-web-1  Starting\n Container deprtshortdepunhealthy-web-1  Started",
+  "web": "running exit=0 started=2026-12-01T09:32:02.11123055Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:32:02.03266251Z restarts=0"
+ },
+ "required_false_profile": {
+  "up_exit": 0,
+  "up_out": "Network deprtrequiredfalseprofile_default  Creating\n Network deprtrequiredfalseprofile_default  Created\n Container deprtrequiredfalseprofile-web-1  Creating\n Container deprtrequiredfalseprofile-web-1  Created\n Container deprtrequiredfalseprofile-web-1  Starting\n Container deprtrequiredfalseprofile-web-1  Started",
+  "web": "running exit=0 started=2026-12-01T09:32:04.951390708Z restarts=0",
+  "db": null
+ },
+ "required_false_undefined": {
+  "up_exit": 15,
+  "up_out": "service \"web\" depends on undefined service \"db\": invalid compose project",
+  "web": null
+ },
+ "required_false_healthy_fails": {
+  "up_exit": 0,
+  "up_out": "ealthyfail-db-1  Starting\n Container deprtrequiredfalsehealthyfail-db-1  Started\n Container deprtrequiredfalsehealthyfail-db-1  Waiting\n Container deprtrequiredfalsehealthyfail-db-1  Skipped: optional dependency \"db\" failed to start\ntime=\"2026-12-01T15:02:09+05:30\" level=warning msg=\"optional dependency \\\"db\\\" failed to start: container deprtrequiredfalsehealthyfail-db-1 is unhealthy\"\n Container deprtrequiredfalsehealthyfail-web-1  Starting\n Container deprtrequiredfalsehealthyfail-web-1  Started",
+  "web": "running exit=0 started=2026-12-01T09:32:09.401902583Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:32:06.777922615Z restarts=0"
+ },
+ "required_false_completed_fails": {
+  "up_exit": 0,
+  "up_out": "grate-1  Starting\n Container deprtrequiredfalsecompletedfa-migrate-1  Started\n Container deprtrequiredfalsecompletedfa-migrate-1  Waiting\n Container deprtrequiredfalsecompletedfa-migrate-1  Skipped: optional dependency \"migrate\" didn't complete successfully: exit 2\ntime=\"2026-12-01T15:02:12+05:30\" level=warning msg=\"optional dependency \\\"migrate\\\" didn't complete successfully: exit 2\"\n Container deprtrequiredfalsecompletedfa-web-1  Starting\n Container deprtrequiredfalsecompletedfa-web-1  Started",
+  "web": "running exit=0 started=2026-12-01T09:32:12.87042714Z restarts=0",
+  "migrate": "exited exit=2 started=2026-12-01T09:32:12.257184982Z restarts=0"
+ },
+ "later_unhealthy": {
+  "up_exit": 0,
+  "db_unhealthy": true,
+  "web_before": "running exit=0 started=2026-12-01T09:32:16.111665746Z restarts=0",
+  "web_after": "running exit=0 started=2026-12-01T09:32:16.111665746Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:32:14.46145758Z restarts=0"
+ },
+ "restart_true_compose_restart": {
+  "up_exit": 0,
+  "restart_exit": 0,
+  "restart_out": "Container deprtrestarttruecomposerestar-db-1  Restarting\n Container deprtrestarttruecomposerestar-db-1  Started\n Container deprtrestarttruecomposerestar-web-1  Restarting\n Container deprtrestarttruecomposerestar-web-1  Started",
+  "web_restarted": true,
+  "web_before": "running exit=0 started=2026-12-01T09:32:29.088110777Z restarts=0",
+  "web_after": "running exit=0 started=2026-12-01T09:32:33.234696229Z restarts=0"
+ },
+ "restart_absent_compose_restart": {
+  "up_exit": 0,
+  "restart_exit": 0,
+  "restart_out": "Container deprtrestartabsentcomposerest-db-1  Restarting\n Container deprtrestartabsentcomposerest-db-1  Started",
+  "web_restarted": false,
+  "web_before": "running exit=0 started=2026-12-01T09:32:38.689376745Z restarts=0",
+  "web_after": "running exit=0 started=2026-12-01T09:32:38.689376745Z restarts=0"
+ },
+ "restart_true_db_recreated": {
+  "up_exit": 0,
+  "up2_exit": 0,
+  "up2_out": "reated-web-1  Stopped\n Container deprtrestarttruedbrecreated-db-1  Recreate\n Container deprtrestarttruedbrecreated-db-1  Recreated\n Container deprtrestarttruedbrecreated-web-1  Created\n Container deprtrestarttruedbrecreated-db-1  Starting\n Container deprtrestarttruedbrecreated-db-1  Started\n Container deprtrestarttruedbrecreated-web-1  Starting\n Container deprtrestarttruedbrecreated-web-1  Started",
+  "web_restarted": true,
+  "web_before": "running exit=0 started=2026-12-01T09:32:47.325797891Z restarts=0",
+  "web_after": "running exit=0 started=2026-12-01T09:32:51.499445697Z restarts=0"
+ },
+ "restart_absent_db_recreated": {
+  "up_exit": 0,
+  "up2_exit": 0,
+  "up2_out": "Stopped\n Container deprtrestartabsentdbrecreated-db-1  Recreate\n Container deprtrestartabsentdbrecreated-db-1  Recreated\n Container deprtrestartabsentdbrecreated-web-1  Created\n Container deprtrestartabsentdbrecreated-db-1  Starting\n Container deprtrestartabsentdbrecreated-db-1  Started\n Container deprtrestartabsentdbrecreated-web-1  Starting\n Container deprtrestartabsentdbrecreated-web-1  Started",
+  "web_restarted": true,
+  "web_before": "running exit=0 started=2026-12-01T09:32:56.93173451Z restarts=0",
+  "web_after": "running exit=0 started=2026-12-01T09:33:01.579542585Z restarts=0"
+ },
+ "restart_true_runtime": {
+  "up_exit": 0,
+  "web_before": "running exit=0 started=2026-12-01T09:33:11.693692022Z restarts=0",
+  "web_after": "running exit=0 started=2026-12-01T09:33:11.693692022Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:33:37.034969781Z restarts=6"
+ },
+ "stop_order_all": {
+  "up_exit": 0,
+  "action_exit": 0,
+  "die_order": [
+   "web",
+   "api",
+   "db"
+  ],
+  "web": "exited exit=0 started=2026-12-01T09:33:49.10506757Z restarts=0",
+  "api": "exited exit=0 started=2026-12-01T09:33:47.634200581Z restarts=0",
+  "db": "exited exit=0 started=2026-12-01T09:33:45.758353896Z restarts=0"
+ },
+ "down_order_all": {
+  "up_exit": 0,
+  "action_exit": 0,
+  "die_order": [
+   "web",
+   "api",
+   "db"
+  ],
+  "web": null,
+  "api": null,
+  "db": null
+ },
+ "stop_db_only": {
+  "up_exit": 0,
+  "action_exit": 0,
+  "die_order": [
+   "db"
+  ],
+  "web": "running exit=0 started=2026-12-01T09:34:27.094162807Z restarts=0",
+  "api": "running exit=0 started=2026-12-01T09:34:27.001603175Z restarts=0",
+  "db": "exited exit=0 started=2026-12-01T09:34:26.896040118Z restarts=0"
+ },
+ "stop_api_only": {
+  "up_exit": 0,
+  "action_exit": 0,
+  "die_order": [
+   "api"
+  ],
+  "web": "running exit=0 started=2026-12-01T09:34:41.295874631Z restarts=0",
+  "api": "exited exit=0 started=2026-12-01T09:34:41.007669905Z restarts=0",
+  "db": "running exit=0 started=2026-12-01T09:34:40.820732055Z restarts=0"
+ },
+ "completed_rerun": {
+  "up_exit": 0,
+  "up2_exit": 0,
+  "migrate_first": "exited exit=0 started=2026-12-01T09:34:55.935713352Z restarts=0",
+  "migrate_second": "exited exit=0 started=2026-12-01T09:35:02.155753381Z restarts=0",
+  "reran": true
+ }
+}
